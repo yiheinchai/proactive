@@ -470,6 +470,14 @@ section { position: relative; }
 }
 .vis-h { font-family: "Bricolage Grotesque"; font-size: 26px; font-weight: 500; letter-spacing: -0.02em; margin: 8px 0 10px; }
 .vis-p { font-size: 16px; line-height: 1.5; color: rgba(247,240,220,0.7); margin: 0; max-width: 440px; }
+.vis-orb-wrap {
+  position: absolute;
+  right: -120px; top: 40px;
+  width: 500px; height: 500px;
+  pointer-events: none;
+  opacity: 0.85;
+}
+.vis-step { position: relative; z-index: 1; }
 
 /* ============ Platform ============ */
 .platform { background: var(--paper); padding: 120px 24px; }
@@ -717,20 +725,63 @@ section { position: relative; }
 }
 
 /* ============ Responsive ============ */
+@media (max-width: 1279px) {
+  .funding { padding: 48px 40px; }
+}
+
 @media (max-width: 1023px) {
   .nav .links { display: none; }
+  .nav .brand { border-right: none; padding-right: 0; margin-right: 0; }
+  .nav .btn { white-space: nowrap; }
+
   .vision-grid { grid-template-columns: 1fr; }
+  .vis-card { min-height: 0; padding: 40px 32px; }
+  .vis-orb-wrap { width: 320px; height: 320px; right: -80px; top: 0; opacity: 0.4; }
+
   .platform-grid { grid-template-columns: repeat(2, 1fr); }
+  .platform-head { grid-template-columns: 1fr; align-items: start; }
+
   .notes-grid { grid-template-columns: repeat(2, 1fr); }
-  .quote-card { grid-template-columns: 1fr; }
+
+  /* Testimonials: let the card flow naturally instead of being pinned to a fixed-height stage */
+  .quote-stage { height: auto; }
+  .quote-card { position: relative; inset: auto; grid-template-columns: 1fr; padding: 36px 28px; }
   .quote-illu { display: none; }
-  .hero-cta { position: relative; bottom: auto; right: auto; max-width: 100%; margin-top: 40px; text-align: center; }
+  .quote-card .body { margin-top: 24px; font-size: 19px; }
+  .quote-nav { position: static; transform: none; width: auto; padding: 0; justify-content: center; gap: 12px; margin-top: 24px; }
+
+  /* Funding card stacks; backers grid gets full width so it fits */
+  .funding { grid-template-columns: 1fr; gap: 40px; padding: 44px 32px; }
+  .train-scene { display: none; }
+
+  .hero-cta { position: relative; bottom: auto; right: auto; max-width: 100%; margin: 40px auto 0; text-align: center; }
+  .hero { min-height: 0; }
 }
+
 @media (max-width: 767px) {
+  .nav { padding: 8px 8px 8px 14px; gap: 6px; }
+  .nav .btn.coral { display: none; }
+  .nav .btn { font-size: 14px; padding: 8px 14px; }
+
   .platform-grid { grid-template-columns: 1fr; }
   .notes-grid { grid-template-columns: 1fr; }
-  .funding { grid-template-columns: 1fr; }
+  .notes-head { flex-direction: column; align-items: start; gap: 16px; }
+
   .footer-cols { grid-template-columns: 1fr; padding: 40px 24px; }
-  .hero h1 { font-size: clamp(48px, 11vw, 84px); }
-  .pedigree { gap: 32px; }
+
+  .hero h1 { font-size: clamp(48px, 13vw, 84px); }
+  .hero h1 .l2 { margin-top: 0; }
+
+  .pedigree { gap: 28px 32px; }
+  .pedigree .p-lab { font-size: 22px; }
+
+  .funding { padding: 36px 24px; }
+  .funding h3 { font-size: clamp(88px, 26vw, 120px); }
+  .backers-grid { gap: 10px; }
+  .backer-tile { font-size: 15px; border-radius: 14px; }
+
+  .vis-card { padding: 36px 24px; }
+  .vis-step { grid-template-columns: 56px 1fr; gap: 16px; padding: 24px 0; }
+  .vis-num { font-size: 40px; }
+  .vis-h { font-size: 22px; }
 }

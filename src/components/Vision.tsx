@@ -34,7 +34,7 @@ export function Vision() {
           </p>
         </div>
         <div className="vis-card spotlight" ref={(el) => { (cardRef as any).current = el; (spotRef as any).current = el }}>
-          <div ref={orbRef} style={{ position: 'absolute', right: '-120px', top: '40px', width: 500, height: 500, pointerEvents: 'none', opacity: 0.85 }}>
+          <div className="vis-orb-wrap" ref={orbRef}>
             <VisionOrb size={500} />
           </div>
           {steps.map((s, idx) => (
